@@ -1,0 +1,1 @@
+As stated in the previous page, Particle Swarm Optimization (PSO) is nature-inspired and trades accuracy and completeness for speed, it is a 
