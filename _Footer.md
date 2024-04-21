@@ -1,1 +1,0 @@
-1. https://www.researchgate.net/publication/370422753_Overview_of_Metaheuristic_Algorithms
