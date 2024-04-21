@@ -6,4 +6,4 @@ Some birds form groups called flocks and fly, eat, and pretty much live together
 
 That's what Kennedy and Eberhart, the publishers of the first paper on PSO, used as inspiration to create the method. As Jason Brownlee explains, quoting the paper, "sociobiologists believe a school of fish or a flock of birds that moves in a group “can profit from the experience of all other members”".
 
-Once the algorithm is presented, this will make much more sense, and yes, it is a reliable method although is not a theoretical approach. Of course, just as in nature, the result will not always be correct (a flock could have found a food source, but the members have no certainty it is the biggest one), but it is handy when having limited information available.
+Once the algorithm is introduced, this will make much more sense, and yes, it is a reliable method although is not a theoretical approach. Of course, just as in nature, the result will not always be correct (a flock could have found a food source, but the members have no certainty it is the biggest one), but it is handy when having limited information available.
