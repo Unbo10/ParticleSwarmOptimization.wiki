@@ -1,3 +1,0 @@
-It is a *metaheuristic* method to optimize as much as possible a set of candidate solutions to a certain problem. Metaheuristic methods are known for being practical or experience-based solutions to problems that can deal with incomplete or limited information about the problem, limited computing capacity, and enormous sets of candidate solutions (they sort out problems knowing little to nothing about the context; that's why the *meta*).
-
-However, PSO is not the only optimization method, so why is it chosen over others to solve selected problems?
