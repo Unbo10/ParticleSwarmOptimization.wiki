@@ -80,7 +80,7 @@ The following position vector of particle $i$ will be determined by the current 
 
 So PSO's heuristic is a recursive function, but it requires an a priori definition to set the starting position, $X(0)$. This will mean, for the flock of birds, the density of food in a terrain explored at moment $t$ (that's how it can be measured which terrain is better or worse), but in general, it is usually determined by a mathematical function, often non or hardly-differentiable. 
 
-Therefore, the position vector is actually not a position vector, but a goal vector which takes as input a spatial or contextual vector and returns a meaningful value in the search of a goal. It was named position vector though because in functions the returned output is also a position, and it will be considered like it in the following pages.
+Therefore, the position vector is actually not a position vector, but a goal vector which takes as input a spatial or contextual vector and returns a meaningful value in the search of a goal. In consequence, to make it as general as possible, it will be called the goal vector from now onwards.
 
 ## Weight values
 
