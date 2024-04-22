@@ -8,5 +8,11 @@ $$ v_x\[\]\[\] = v_x\[\]\[\] + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[\] - present
 
 $$ + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[gbest\] - present_x\[\]\[\]) $$
 
+However, this formula doesn't generalize PSO's heuristic (it is, as said, a simplified version). Plus, the function is in programming or explicitly computational terms, which would be ideal if a functional programming implementation were to be made, but since that is not the case, the version to be used from now onwards will be the one Jason Brownlee proposed [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), modified slightly to improve its notation for explanatory purposes:
+
+$$ V^i(t + 1) = wV^i(t) + c_1r_1(pbest^i - X^i(t)) + c_2r_2(gbest - X^i(t)) $$
+
+
+
 
 
