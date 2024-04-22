@@ -16,6 +16,12 @@ Prior to the steps, recall there needs to be a swarm of particles considered und
 
 2. Set or initialize randomly (or with given initial conditions) the position vector of all the particles in the swarm. This could vary depending on the context. For example, in functions, it will mean assigning coordinates in the coordinate system to work on; in data systems, it will imply assigning or pointing to a memory location; or in maps, it will entail choosing a road for each particle.
 
-3. Compute the value of the heuristic for each particle at iteration $i$.
+3. Compute the value of the [heuristic](#PSO-heuristic) for each particle at iteration $i$. This will be explained further down.
 
-h2 id = "PSO-heuristic"> PSO's heuristic (function) <h2>
+4. Update the position vector of the particle considering the value returned by the heuristic. It is explained below too.
+
+5. Iterate steps 3 and 4 until the goal (condition) has been achieved -though, the more iterations, the more accuracy the final output will have.
+
+So, to summarize the steps, PSO is an iterative algorithm that initializes a swarm and its particles and then proceeds to compute the value returned by the heuristic at a certain iteration, which will update each particle's position vector until a condition is met.
+
+<h2 id = "PSO-heuristic"> PSO's heuristic (function) <h2>
