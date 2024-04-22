@@ -4,7 +4,10 @@ This is probably the most crucial part of PSO (as in most heuristic algorithms i
 
 Originally, Kennedy and Eberhart ([p.1946](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)) proposed a simplified version of the heuristic that seemed the most efficient in the tests they ran:
 
-$$ v_x\[\]\[\] = v_x\[\]\[\] + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[\] - present_x\[\]\[\]) + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[gbest\] - present_x\[\]\[\]) $$
+$ v_x\[\]\[\] = v_x\[\]\[\] $
+
+$ + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[\] - present_x\[\]\[\]) $
+$ + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[gbest\] - present_x\[\]\[\]) $
 
 
 
