@@ -2,6 +2,12 @@ This is probably the most crucial part of PSO (as in most heuristic algorithms i
 
 <h2 id = "equation"> The equation <h2>
 
+As stated by Jason Brownlee [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), the heuristic of PSO is:
+
+$$ X^i(t + 1) = X^i(t) + V^i(t + 1) $$
+
+where $ X^i(t + 1) $ is the vector position of particle $ i $ at the $ t+1 $-th iteration ($ t + 1 $ is not multiplying the vector position, it just represents it is a function, as happens with $ V $ too), $ X^i(t) $ is the same but at the $t$-th iteration, and $ V^i(t + 1) $ is the **velocity vector** of particle $ i $ at the $ t+1 $-th iteration.
+
 Originally, Kennedy and Eberhart ([p.1946](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)) proposed a simplified version of the heuristic that seemed the most efficient in the tests they ran:
 
 $$ v_x\[\]\[\] = v_x\[\]\[\] + 2 \cdot rand\(\) \cdot (pbest_x\[\]\[\] - present_x\[\]\[\]) $$
