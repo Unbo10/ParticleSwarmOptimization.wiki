@@ -16,6 +16,6 @@ Prior to the steps, recall there needs to be a swarm of particles considered und
 
 2. Set or initialize randomly (or with given initial conditions) the position vector of all the particles in the swarm. This could vary depending on the context. For example, in functions, it will mean assigning coordinates in the coordinate system to work on; in data systems, it will imply assigning or pointing to a memory location; or in maps, it will entail choosing a road for each particle.
 
-3. Compute the value of the heuristic for each particle at iteration $$i$$.
+3. Compute the value of the heuristic for each particle at iteration $i$.
 
 h2 id = "PSO-heuristic"> PSO's heuristic (function) <h2>
