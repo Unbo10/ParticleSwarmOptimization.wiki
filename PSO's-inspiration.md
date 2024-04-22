@@ -6,10 +6,12 @@ Some birds form groups called flocks and fly, eat, and pretty much live together
 
 That's what Kennedy and Eberhart, the publishers of the [first paper on PSO](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf), used as inspiration to create the method:
 
-> As sociobiologist E. O. Wilson has written, in reference to fish schooling, "In theory at least, individual members of the school can profit from the discoveries and previous experience of all the other members of all other members of the school during the search for food. This advantage can become decisive, outweighing the disadvantages of competition for food items, whenever the resource is unpredictably distributed in patches" (p. 209). This statement suggests that social sharing of information among conspeciates offers an evolutionary advantage: this hypothesis was fundamental to the development of particle swarm optimization.
+> As sociobiologist E. O. Wilson has written, in reference to fish schooling, "In theory at least, individual members of the school can profit from the discoveries and previous experience of all the other members of all other members of the school during the search for food. This advantage can become decisive, outweighing the disadvantages of competition for food items, whenever the resource is unpredictably distributed in patches" (p. 209). This statement suggests that social sharing of information among conspeciates offers an evolutionary advantage: this hypothesis was fundamental to the development of particle swarm optimization (p. 1943).
 
 Just knowing this, as it was stated in [this paper](https://www.researchgate.net/publication/370422753_Overview_of_Metaheuristic_Algorithms), PSO is
 
 > a swarm intelligence (SI) algorithm that is inspired by the collective behavior of social organisms, such as birds flocking or fish schooling.
+
+Furthermore, Kennedy and Eberhart also argued PSO fulfilled the five principles of SI (which is also one of the reasons why they named it Particle Swarm Optimization and not Flock or School Optimization, see [p. 1947](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)).
 
 Once the algorithm is formally introduced, this will make much more sense. It should be clarified this method is inspired by a social metaphor but does not rely on it to function; it is a valid and rigorous method. Of course, just as in nature, the result will not always be correct (a flock could have found a food source, but the members have no certainty it is the biggest one), but it is handy when having limited information available.
