@@ -12,6 +12,8 @@ However, this formula doesn't generalize PSO's heuristic (it is, as said, a simp
 
 $$ V^i(t + 1) = wV^i(t) + c_1r_1(pbest^i - X^i(t)) + c_2r_2(gbest - X^i(t)) $$
 
+where $ r_1 $ and $ r_2 $ are random numbers between 0 and 1, constants $ w $, $ c_1 $ and $ c_2 $ are parameters to be chosen that will alter how the particles behave, $ pbest^i $ is the 
+
 
 
 
