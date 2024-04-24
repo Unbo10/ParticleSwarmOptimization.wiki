@@ -1,30 +1,30 @@
-This is probably the most crucial part of PSO (as in most heuristic algorithms is). It is highly suggested to the reader to re-read it until it is fully understood, although it has been written using analogies based on the ones Kennedy and Eberhart used in [their paper](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf). It should be noted that considering this is an Object Oriented Programming (OOP) project, the diction will have OOP terminology the user is expected to be familiar with.
+This is probably the most crucial part of PSO (as in most heuristic algorithms is). It is highly suggested to the reader to re-read it until it is fully understood, although it has been written using analogies based on the ones Kennedy and Eberhart used in [their paper](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf). It should be noted that considering this is an Object Oriented Programming (OOP) project, the diction will have OOP terminology the reader is expected to be familiar with.
 
-<h1 id = "heuristic"> The heuristic </h1>
+<h2 id = "position"> The position vector</h2>
 
-As stated by Jason Brownlee [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), the heuristic of PSO is:
+As stated by Jason Brownlee [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), the position vector of PSO is:
 
 $$ X^i(t + 1) = X^i(t) + V^i(t + 1) $$
 
 where $X^i(t + 1)$ is the position vector of particle $i$ at the $t+1$-th iteration ($t + 1$ is not multiplying the vector position, it just represents it is a function, as happens with $V$ too), $X^i(t)$ is the same but at the $t$-th iteration, and $V^i(t + 1)$ is the **velocity vector** of particle $i$ at the $t+1$-th iteration.
 
-So, **the position vector is PSO's heuristic**. For now, what is it exactly will be left aside and the focus will be turned to the velocity vector (this will make sense as the reading goes on). 
+To clarify, although it is seen as a function in the above expression, in the actual implementation it would be a list of vectors to which new ones will be added using the recursive function defined in the expression, plus, the input is just a reference to access the position in the list. Also, this is done to avoid confusion when naming it (it will seem it is a function although it is not in programming terms).
 
 <h2 id = "velocity"> The velocity vector </h2>
 
-Originally, Kennedy and Eberhart ([p.1946](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)) proposed a simplified version of the vector that seemed the most efficient in the tests they ran:
+Originally, Kennedy and Eberhart ([p.1946](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)) proposed a simplified version of the velocity vector that seemed the most efficient in the tests they ran:
 
 $$ v_x[][] = v_x[][] + 2 \cdot rand() \cdot (pbest_x[][] - present_x[][]) $$
 
 $$ + 2 \cdot rand() \cdot (pbest_x[][gbest] - present_x[][]) $$
 
-However, this formula doesn't generalize PSO's heuristic (it is, as said, a simplified version). Plus, the function is in programming or explicitly computational terms, which would be ideal if a functional programming implementation were to be made, but since that is not the case, the version to be used from now onwards will be the one Jason Brownlee proposed [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), modified slightly to improve its notation for explanatory purposes:
+However, this formula doesn't generalize the computation of the vector position (it is, as said, a simplified version). Plus, the function is in programming or explicitly computational terms, which would be ideal if a functional programming implementation were to be made, but since that is not the case, the version to be used from now onwards will be the one Jason Brownlee proposed [here](https://machinelearningmastery.com/a-gentle-introduction-to-particle-swarm-optimization/), modified slightly to improve its notation for explanatory purposes:
 
 $$ V^i(t + 1) = wV^i(t) + c_1r_1(pbest^i - X^i(t)) + c_2r_2(gbest - X^i(t)) $$
 
-where $r_1$ and $r_2$ are random numbers between 0 and 1, constants $w$, $c_1$ and $c_2$ are parameters to be chosen that will alter how the particles behave, $pbest^i$ is the best value of the vector position for particle $i$ and $gbest$ is the best value of the vector position globally, i.e., of all particles and of all iterations.
+where $r_1$ and $r_2$ are random numbers between 0 and 1, constants $w$, $c_1$ and $c_2$ are parameters to be chosen that will alter how the particles behave, $pbest^i$ is the best value of the vector position for particle $i$ and $gbest$ is the best value of the vector position globally, i.e., of all particles and all iterations.
 
-This, however, is not the easiest to understand. However, since PSO is inspired by nature, we can get a helping hand from it:
+This, however, is not the easiest to understand. Yet, since PSO is inspired by nature, we can get a helping hand from it:
 
 <h3 id = "analogy"> The behaviors of birds in a flock </h3>
 
@@ -70,22 +70,30 @@ $$ \frac{pbest^i - X^i(t)}{c_1^{-1}} = a, \frac{gbest - X^i(t)}{c_2^{-1}} = a $$
 
 In addition, $wV^i(t)$ is simply the initial velocity, $v_i$, in kinematics' equation. What is crucial to grasp, though, is the particles are changing their speed and direction thanks to nothing but a force that triggers a change in velocity in accordance with some personal best and global best position vectors. So the vector is just a translation to mathematical terms of a behavior conditioned by feelings (nostalgia and fraternity) that act as forces and stubbornness that acts as a velocity.
 
-<h2 id = "position"> Back to the position vector (the heuristic) </h2>
-
-With the position vector clarified, the definition of the position vector should make more sense:
-
-$$ X^i(t + 1) = X^i(t) + V^i(t + 1) $$
-
-The following position vector of particle $i$ will be determined by the current position vector plus the 'behavior' -or the change of it- of particle $i$ after an iteration.
-
-So PSO's heuristic is a recursive function, but it requires an a priori definition to set the starting position, $X(0)$. This will mean, for the flock of birds, the density of food in a terrain explored at moment $t$ (that's how it can be measured which terrain is better or worse), but in general, it is usually determined by a mathematical function, often non or hardly-differentiable. 
-
-Therefore, the position vector is actually not a position vector, but a goal vector which takes as input a spatial or contextual vector and returns a meaningful value in the search of a goal. In consequence, to make it as general as possible, it will be called the goal vector from now onwards.
-
-## Weight values
+### Weight values
 
 The constants $w$, $c_1$, and $c_2$ will be fixed in the calculation of the velocity vector, so what values should they take?
 
 According to [Kennedy and Eberhart](#heuristic), values $w = 1$ and $c_1=c_2=2$ showed the best performance. The reasoning behind the values has to do with stochastic calculations which will not be analyzed in detail.
 
-However, in a more recent [paper](https://www.matec-conferences.org/articles/matecconf/pdf/2016/26/matecconf_mmme2016_02019.pdf), an even more refined formula for $w$ was given, but most importantly it states the values of $w$ are often in the interval $[0.9, 0.4]$. Also, it cites another research that concluded that $c_1 = c_2 = 2.05$, although immediately after it reports the findings of another research that found $c_1=2.8 \neq c_2$ proved to be more efficient, but that conclusion was particular and not general. In consequence, all the values will be tested in the PSO implementation to be presented in the next pages to find particular-wise values for the weights.
+However, in a more recent [paper](https://www.matec-conferences.org/articles/matecconf/pdf/2016/26/matecconf_mmme2016_02019.pdf), an even more refined formula for $w$ was given, but most importantly it states the values of $w$ are often in the interval $[0.9, 0.4]$. Also, it cites another research that concluded that $c_1 = c_2 = 2.05$, although immediately after it reports the findings of another research that found $c_1=2.8 \neq c_2$ proved to be more efficient, but that conclusion was particular and not general. In consequence, all the values will be tested in the PSO implementation to be presented in the next pages to find particular values for the weights.
+
+<h2 id = "position"> Back to the position vector </h2>
+
+With the position vector clarified, the definition of the position vector should make more sense:
+
+$$ X^i(t + 1) = X^i(t) + V^i(t + 1) $$
+
+The following position vector of particle $i$ will be determined by the current position vector plus the 'behavior' -or the change of it- of particle $i$ after an iteration. 
+
+Now, you have probably noticed the heuristic has not been mentioned yet, although it is what this page is all about. The reason for that is that the heuristic **is not** the position vector, rather, the position vector is its input. So, with it clarified, the heuristic can finally be presented:
+
+<h1 id = "heuristic"> The awaited heuristic of PSO </h1>
+
+It might be a bit disappointing to the reader, but PSO's heuristic is just a function that takes as input any well-defined position vector and returns a meaningful value (could be a vector):
+
+$h(X^i(t)) = h(X^i(t - 1) + V^(t))$
+
+Think of the heuristic, going back to the flock of birds, as the function that relates the amount of food (output) present in a place or position (input). In consequence, both $gbest$ and $pbest^i$ will be a value returned by the heuristic $h$. That is the exact reason it is required by the algorithm to work: it returns how close or far away is the particle to the goal.
+
+In the following pages, the reader will observe how the heuristic is chosen to test an implementation of PSO in ``Python``.
